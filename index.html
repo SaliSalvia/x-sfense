@@ -1287,4 +1287,286 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.ctrlKey|
 const last=parseInt(store.get('xsf-last')||'');
 onSlide();
 if(!location.hash&&last>0&&last<N&&idx()===0){setTimeout(()=>say('RESUME','آخرین بار اسلاید '+fa(last+1)+' را می‌دیدید','ادامه',()=>goTo(last),7000),1600)}
-})();</script></body></html>
+})();</script><style>/* ===== clarity layer ===== */
+@keyframes xfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.xf{animation:xfIn .55s cubic-bezier(.2,.7,.2,1) both}
+.story{display:flex;align-items:center;gap:10px;width:100%;text-align:right;margin:2px 0 12px;padding:8px 12px 8px 10px;border-radius:14px;border:1px solid var(--line2);background:linear-gradient(90deg,rgba(10,20,44,.85),rgba(16,28,56,.55));cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.story:hover,.story:focus-visible{border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,214,.12)}
+.story .pm{flex:0 0 38px;height:38px;position:relative}
+.story .pm svg{width:38px;height:38px;display:block}
+.story .imp{transform-origin:19px 19px;animation:xfSpin var(--sp,2.4s) linear infinite}
+@keyframes xfSpin{to{transform:rotate(360deg)}}
+.story .sx{flex:1;min-width:0;line-height:1.55}
+.story .sh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.story .sh b{color:var(--tx);font-size:12.5px}
+.story .xst{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:1px 7px;border-radius:99px;border:1px solid currentColor;direction:ltr}
+.story .sm{font-size:13.5px;color:#d6deee}
+.story .op{flex:0 0 auto;font-size:11px;color:var(--teal);border:1px solid rgba(46,230,214,.35);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.story .fic{font-size:10px;color:var(--dim);border:1px dashed var(--line2);border-radius:4px;padding:0 5px}
+.one{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:11px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(46,230,214,.10),rgba(59,140,255,.06));border:1px solid rgba(46,230,214,.32);border-right:4px solid var(--teal)}
+.one .k{flex:0 0 auto;font-size:11px;font-weight:700;color:#06141a;background:var(--teal);border-radius:7px;padding:2px 8px;margin-top:2px;white-space:nowrap}
+.one p{font-size:15.5px;line-height:1.75;color:var(--tx);font-weight:500}
+.why{margin-top:16px;padding:14px;border-radius:16px;border:1px solid rgba(242,181,68,.35);background:linear-gradient(135deg,rgba(242,181,68,.09),rgba(16,28,56,.5))}
+.why h4{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gold2);margin-bottom:8px}
+.why h4 i{font-style:normal;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:rgba(242,181,68,.15);border:1px solid rgba(242,181,68,.4);font-size:13px}
+.why ul{list-style:none;display:grid;gap:7px}
+.why li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#e4dccb;line-height:1.7}
+.why li span.ic{flex:0 0 22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.why li b{color:var(--tx)}
+.ana{margin-top:14px;perspective:1200px}
+.ana .afl{position:relative;display:grid;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
+.ana.on .afl{transform:rotateY(180deg)}
+.ana .fc{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px;border:1px solid rgba(167,116,255,.4);background:linear-gradient(135deg,rgba(167,116,255,.13),rgba(16,28,56,.6))}
+.ana .bk{transform:rotateY(180deg);border-color:rgba(46,230,214,.4);background:linear-gradient(135deg,rgba(46,230,214,.10),rgba(16,28,56,.7))}
+.ana .tp{display:flex;align-items:center;gap:8px;font-size:11px;color:#c9b2ff;font-family:var(--mono);letter-spacing:.12em;margin-bottom:6px}
+.ana .bk .tp{color:var(--teal)}
+.ana .em{font-size:34px;line-height:1;flex:0 0 auto}
+.ana .fr{display:flex;gap:12px;align-items:center}
+.ana .fr h5{font-size:16px;color:var(--tx);margin-bottom:3px}
+.ana .fr p{font-size:13.5px;color:#cfd6e6;line-height:1.7}
+.ana .hint{margin-top:9px;font-size:12px;color:#c9b2ff;display:flex;align-items:center;gap:6px}
+.ana .hint:before{content:"↻";font-size:14px}
+.ana .mp{display:grid;gap:6px}
+.ana .mr{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;align-items:center;font-size:13px}
+.ana .mr span{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);line-height:1.5}
+.ana .mr span:first-child{color:#d9c8ff}.ana .mr span:last-child{color:#bff3ee}
+.ana .mr i{font-style:normal;text-align:center;color:var(--dim)}
+.ana .mh{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;font-size:10.5px;color:var(--dim);margin-bottom:2px}
+.vs{margin-top:16px;border-radius:16px;border:1px solid var(--line2);background:rgba(10,20,44,.7);padding:14px}
+.vs .vh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.vs .vh b{font-size:15px}
+.vs .vsw{display:flex;width:100%;border:1px solid var(--line2);border-radius:99px;padding:3px;margin-inline-start:auto;background:rgba(0,0,0,.25)}
+.vs .vsw button{flex:1;white-space:nowrap;font-size:12.5px;padding:5px 12px;border-radius:99px;color:var(--mut);transition:.3s}
+.vs .vsw button[aria-pressed=true]{background:var(--red);color:#fff}
+.vs.x .vsw button[aria-pressed=true]{background:var(--teal);color:#04151a}
+.vs .rows{display:grid;gap:8px}
+.vs .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;align-items:stretch}
+.vs .q{font-size:12.5px;color:var(--mut);padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:flex;align-items:center;gap:7px;line-height:1.5}
+.vs .a{position:relative;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.55;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,77,94,.45);background:rgba(255,77,94,.08);color:#ffd2d6;transition:background .45s,border-color .45s,color .45s}
+.vs.x .a{border-color:rgba(51,209,122,.5);background:rgba(51,209,122,.09);color:#cdf7de}
+.vs .a .d{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--red);color:#fff;transition:.45s}
+.vs.x .a .d{background:var(--green);color:#03160b}
+.vs .a .nv{font-family:var(--mono);direction:ltr;font-weight:700;margin-inline-start:auto;font-size:13px;white-space:nowrap}
+.vs .a .bd{font-size:9.5px;font-family:var(--mono);letter-spacing:.08em;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.8;direction:ltr}
+.vs .ft{margin-top:9px;font-size:12px;color:var(--dim);line-height:1.6}
+.vs .flip{animation:xfPop .45s ease}
+@keyframes xfPop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+.gl{border-bottom:1.5px dotted rgba(46,230,214,.75);cursor:help;color:inherit;transition:background .2s}
+.gl:hover,.gl.on{background:rgba(46,230,214,.12);border-radius:3px}
+.glp{position:fixed;z-index:9000;max-width:min(330px,calc(100vw - 24px));background:#0c1834;border:1px solid var(--teal);border-radius:14px;padding:12px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 4px rgba(46,230,214,.08);font-size:13.5px;line-height:1.75;color:#dfe7f5;animation:xfIn .25s ease both}
+.glp h6{font-size:14.5px;color:var(--teal);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.glp h6 small{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.06em;direction:ltr}
+.glp .ex{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line2);color:#c9b2ff;font-size:12.5px}
+.glp .all{margin-top:8px;font-size:12px;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.xmod{position:fixed;inset:0;z-index:9500;background:rgba(3,7,16,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:xfIn .25s ease both}
+.xmod .box{width:min(760px,100%);max-height:86vh;overflow:auto;background:#0a142c;border:1px solid var(--line2);border-radius:20px 20px 0 0;padding:16px 16px 22px}
+@media(min-width:760px){.xmod{align-items:center}.xmod .box{border-radius:20px}}
+.xmod .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;position:sticky;top:-16px;background:#0a142c!important;padding:10px 0;z-index:5;box-shadow:0 8px 12px -6px #0a142c}
+.xmod .hd b{font-size:17px}.xmod .hd .x{margin-inline-start:auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);font-size:16px}
+.xmod .hd small{font-size:11px;color:var(--dim)}
+.jr{display:grid;gap:0;position:relative}
+.jr .jc{display:grid;grid-template-columns:34px 1fr;gap:10px;text-align:right;padding:8px 6px;border-radius:12px;transition:background .2s;width:100%}
+.jr .jc:hover{background:rgba(255,255,255,.04)}
+.jr .jc.cur{background:rgba(46,230,214,.08);outline:1px solid rgba(46,230,214,.35)}
+.jr .dt{position:relative;display:flex;justify-content:center}
+.jr .dt i{width:14px;height:14px;border-radius:50%;margin-top:6px;border:2px solid var(--bg);box-shadow:0 0 0 2px currentColor;background:currentColor;position:relative;z-index:1}
+.jr .jc:not(:last-child) .dt:after{content:"";position:absolute;top:22px;bottom:-14px;width:2px;background:var(--line2)}
+.jr .jt{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.jr .jt b{color:var(--tx);font-size:13.5px}
+.jr .jm{font-size:13.5px;color:#d6deee;line-height:1.65}
+.gls{display:grid;gap:8px}
+.gls input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.3);color:var(--tx);font:inherit;font-size:14px}
+.gls .gi{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.gls .gi b{color:var(--teal);font-size:14px}.gls .gi small{font-family:var(--mono);font-size:10px;color:var(--dim);margin-inline-start:6px;direction:ltr;display:inline-block}
+.gls .gi p{font-size:13px;color:#d1d9e8;line-height:1.7;margin-top:2px}
+.gls .gi .ex{color:#c9b2ff;font-size:12.5px}
+.aud{margin-top:16px;border-radius:18px;border:1px solid rgba(46,230,214,.35);background:linear-gradient(135deg,rgba(46,230,214,.08),rgba(59,140,255,.05));padding:16px}
+.aud h3{font-size:18px;margin-bottom:10px}
+.aud .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.aud .tabs button{padding:9px 6px;border-radius:12px;border:1px solid var(--line2);font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;transition:.25s;line-height:1.4}
+.aud .tabs button i{font-style:normal;font-size:20px}
+.aud .tabs button[aria-pressed=true]{border-color:var(--teal);background:rgba(46,230,214,.12);color:var(--tx);box-shadow:0 0 0 3px rgba(46,230,214,.08)}
+.aud .pn{display:grid;gap:8px;min-height:120px}
+.aud .pt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(6,11,24,.55);border:1px solid var(--line);font-size:14px;line-height:1.7}
+.aud .pt .n{flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:rgba(242,181,68,.14);color:var(--gold2);border:1px solid rgba(242,181,68,.35)}
+.aud .pt b{color:var(--tx)}
+.aud .xcta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.aud .xcta a{flex:1 1 220px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;text-align:center;line-height:1.4}
+.aud .xcta .p{background:linear-gradient(135deg,var(--gold),#ffcf6b);color:#1a1203;box-shadow:0 8px 26px rgba(242,181,68,.25)}
+.aud .xcta .s{border:1px solid var(--line2);color:var(--tx);background:rgba(255,255,255,.03)}
+.aud .xcta a{flex-direction:column}.aud .xcta small{display:block!important;font-weight:400;font-size:11.5px;opacity:.8}
+.aud .ftn{margin-top:8px;font-size:12px;color:var(--dim)}
+.xtools{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.xtools button{font-size:12px;padding:5px 11px;border-radius:99px;border:1px solid var(--line2);color:var(--mut);background:rgba(255,255,255,.02)}
+.xtools button:hover{color:var(--tx);border-color:var(--teal)}
+@media(min-width:900px){.one p{font-size:17px}.why ul{grid-template-columns:repeat(var(--wc,2),1fr)}.ana .fr h5{font-size:17px}.story .sm{font-size:14px}}
+@media(max-width:380px){.vs .row{grid-template-columns:1fr}.aud .tabs button{font-size:12px}.story .op{display:none}}
+@media(prefers-reduced-motion:reduce){.story .imp{animation:none}.ana .afl{transition:none}.xf,.vs .flip{animation:none}}
+@media print{.story .op,.xtools,.ana .hint{display:none}.ana .bk{display:none}}
+
+@media(min-width:700px){.vs .vsw{width:auto;margin-inline-start:auto}}
+</style><script>(()=>{const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const SB=(s,t)=>`<span class="s-only">${s}</span><span class="t-only">${t}</span>`;
+const WS={},AN={},VSD={};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STC={ok:['var(--green)','HEALTHY','سالم',2.2],watch:['var(--amber)','WATCH','مراقبت',2.8],alarm:['var(--red)','ALARM','آژیر',3.6],setup:['var(--teal)','SETUP','راه‌اندازی',4],fixed:['var(--green)','REPAIRED','تعمیرشده',2.2],lab:['#8fc0ff','LAB','آزمایشگاه',0]};
+/* ---------- 1. story: Pump 3 ---------- */
+const STORY={
+s1:['معرفی','ok','با «موتور پمپ ۳» آشنا شوید: پمپ آب یک کارخانه که یک حسگر لرزش کوچک روی بدنه‌اش نصب است. در همهٔ اسلایدها همراهش هستیم.','قهرمان داستان: «موتور پمپ ۳»، ماشین دوّار با یک گرهٔ حسگر لرزش روی بدنه. همهٔ دموها روی همین ماشین روایت می‌شوند.'],
+s2:['روز ۳۰','watch','تابستان است؛ پمپ ۳ به‌خاطر گرما کمی بیشتر می‌لرزد (بی‌خطر). هم‌زمان یک یاتاقانش بی‌صدا شروع به ساییدگی کرده است.','رانش حرارتی بی‌خطر هم‌زمان با شروع یک عیب آهستهٔ یاتاقان؛ آستانهٔ ثابت و یادگیری آزاد هر دو این‌جا شکست می‌خورند.'],
+s3:['روز ۳۰','ok','هر چند ثانیه یک تکه از لرزش پمپ ۳ ضبط، بررسی و به چند عدد خلاصه می‌شود.','هر پنجرهٔ لرزش پمپ ۳ از خط لوله می‌گذرد: کیفیت، ویژگی‌ها، نرمال‌سازی و دسته‌بندی.'],
+s4:['روز ۳۱','watch','یک لرزش ناآشنا از پمپ ۳ رسید. دستگاه آن را قبول نکرد و در «اتاق انتظار» گذاشت تا اپراتور ببیند.','یک پنجره بیرون مرز پذیرش همهٔ خوشه‌ها افتاد؛ دسته‌بندی شد ولی به‌جای یادگیری قرنطینه شد.'],
+s5:['روز ۳۱','ok','یک نمونهٔ سالمِ گرمای ظهر از هر ۵ بررسی رد شد؛ پمپ ۳ اجازه گرفت الگوی «عادی» را کمی به‌روز کند.','یک نمونهٔ داخل مرز، با کیفیت و حاشیهٔ کافی، از هر پنج شرط گذشت و توکن یادگیری گرفت.'],
+s6:['روز ۳۲','ok','حتی اگر کسی صدها نمونهٔ جعلی بفرستد، پمپ ۳ در هر بازهٔ زمانی فقط به اندازهٔ «بودجه» می‌تواند عوض شود.','نرخ تغییر مرجع پمپ ۳ با بودجهٔ اعتمادِ رو‌به‌زوال کران‌دار است؛ سیل نمونه سرعت را بالا نمی‌برد.'],
+s7:['روز ۳۸','ok','مهندس از راه دور یک مدل تازه و امضاشده برای پمپ ۳ فرستاد. شمارهٔ نسخه بالا رفت و همهٔ رسیدهای قدیمی باطل شدند.','به‌روزرسانی راه دور امضاشده نسل مدل را افزایش داد؛ توکن‌های نسل قبل در بازخرید رد می‌شوند.'],
+s8:['روز ۴۰','ok','همهٔ تغییرات پمپ ۳ در دفتری پلمب‌شده ثبت شده و مجموع جابه‌جایی الگو هنوز زیر سقف است.','رویدادهای تغییر مدل پمپ ۳ در زنجیرهٔ هش ثبت شده‌اند و رانش تجمعی هنوز داخل پوشش است.'],
+s9:['روز ۴۷','alarm','ساییدگی یاتاقان پمپ ۳ بیشتر شد: «مراقبت» ← «هشدار» ← «آژیر». تیم نگهداری قبل از توقف خط باخبر شد.','انحراف پایدار و رو‌به‌رشد: WATCH ← WARNING ← ALARM؛ نویز لحظه‌ای این مسیر را طی نمی‌کرد.'],
+s10:['فلش‌بک · روز ۱','setup','روز نصب: پمپ ۳ چند ساعت در حالت‌های عادی کار کرد و دستگاه از هر حالت یک «عکس سلامت» گرفت.','راه‌اندازی از دادهٔ سالم پمپ ۳: حذف پنجره‌های بی‌کیفیت، سنجش نویز، خوشه‌بندی حالت‌ها و ساخت نمونهٔ مرجع.'],
+s11:['آزمایشگاه','lab','پمپ ۳ یک داستان نمونه است. این‌جا می‌بینید همین رفتارها واقعاً با شبیه‌سازی، دادهٔ عمومی و روی تراشه آزموده شده‌اند.','روایت پمپ ۳ فرضی است؛ شواهد واقعی این اسلاید با برچسب SIM، PUBLIC DATA و MEASURED از هم جدا شده‌اند.'],
+s12:['پرونده','lab','هر چیزی که دربارهٔ پمپ ۳ دیدید، به یک مدرک مشخص و تاریخ‌دار وصل است.','هر رفتار روایت‌شده به لایهٔ شواهد و آزمایش مشخص نگاشت شده است.'],
+s13:['پرونده','lab','چه چیزی کار پمپ ۳ را از روش‌های شناخته‌شده متفاوت می‌کند.','نقشهٔ تمایز رفتارهای روایت‌شده از سابقهٔ فنی.'],
+s14:['روز ۴۹','fixed','یاتاقان پمپ ۳ پیش از خرابی تعویض شد؛ خط نخوابید و سابقهٔ کامل همهٔ تصمیم‌ها در دست است.','قطعه پیش از خرابی تعویض شد؛ سابقهٔ قابل‌ممیزی همهٔ تغییرات مدل موجود است.']};
+const pumpSVG=c=>`<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="16" fill="rgba(6,11,24,.8)" stroke="${c}" stroke-width="2"/><circle cx="19" cy="19" r="11" fill="none" stroke="${c}" stroke-opacity=".3" stroke-dasharray="2 3"/><g class="imp"><path d="M19 19 L19 8 A6 6 0 0 1 25 13 Z M19 19 L30 19 A6 6 0 0 1 25 25 Z M19 19 L19 30 A6 6 0 0 1 13 25 Z M19 19 L8 19 A6 6 0 0 1 13 13 Z" fill="${c}" fill-opacity=".85"/></g><circle cx="19" cy="19" r="2.6" fill="#0a142c" stroke="${c}"/></svg>`;
+const SL=$$('section.slide');const ids=SL.map(s=>s.id);
+const go=id=>{const i=ids.indexOf(id);if(i<0)return;history.replaceState(null,'',location.pathname+location.search+'#'+(i+1));dispatchEvent(new HashChangeEvent('hashchange'))};
+function journey(){const m=H('div','xmod');m.innerHTML=`<div class="box" role="dialog" aria-label="سفر پمپ ۳"><div class="hd"><b>سفر موتور پمپ ۳</b><small>داستان نمونه · فرضی</small><button class="x" aria-label="بستن">✕</button></div><div class="jr"></div></div>`;
+ const jr=$('.jr',m),cur=($('section.slide.on')||{}).id;
+ ids.forEach((id,i)=>{const s=STORY[id];if(!s)return;const c=STC[s[1]];const b=H('button','jc'+(id===cur?' cur':''),`<span class="dt" style="color:${c[0]}"><i></i></span><span><span class="jt"><b>${fa(i+1)} · ${SL[i].dataset.title}</b><span>${s[0]}</span><span class="st" style="color:${c[0]};font-family:var(--mono);font-size:10px;border:1px solid;border-radius:99px;padding:0 6px">${c[1]}</span></span><span class="jm">${SB(s[2],s[3])}</span></span>`);b.onclick=()=>{close();go(id)};jr.appendChild(b)});
+ const close=()=>{m.remove();removeEventListener('keydown',k,true)},k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}else if(!e.target.closest?.('input')&&/^(Arrow|Page|Home|End| $)/.test(e.key)||/^[a-zA-Z]$/.test(e.key)&&!e.target.closest?.('input'))e.stopPropagation()};
+ $('.x',m).onclick=close;m.onclick=e=>{if(e.target===m)close()};addEventListener('keydown',k,true);document.body.appendChild(m);setTimeout(()=>$('.jc.cur',m)?.scrollIntoView({block:'center'}),60)}
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+SL.forEach(sec=>{const s=STORY[sec.id];if(!s)return;const c=STC[s[1]];
+ const b=H('button','story xf');b.style.setProperty('--sp',c[3]?c[3]+'s':'0s');b.setAttribute('aria-label','داستان پمپ ۳: '+s[2]);
+ b.innerHTML=`<span class="pm">${pumpSVG(c[0])}</span><span class="sx"><span class="sh"><b>موتور پمپ ۳</b><span>· ${s[0]}</span><span class="xst" style="color:${c[0]}">${c[1]}</span><span class="fic">داستان نمونه</span></span><span class="sm">${SB(s[2],s[3])}</span></span><span class="op">کل داستان ←</span>`;
+ if(!c[3])b.querySelector('.imp').style.animation='none';
+ b.onclick=journey;const k=$('.kick',sec);if(k)k.after(b);else sec.prepend(b)});
+/* ---------- 2. one-liner + why it matters ---------- */
+const ONE={
+s1:['دستگاهی که روی ماشین نصب می‌شود، به لرزشش گوش می‌دهد و <b>با احتیاط و با مدرک</b> یاد می‌گیرد چه چیزی عادی است.','پایش وضعیت روی ریزکنترلر که در آن <b>اختیار تغییر مدل از دسته‌بندی جداست</b> و فقط با شواهد، بودجه و نسخهٔ احرازشده اعمال می‌شود.'],
+s2:['ابزارهای فعلی یا <b>بی‌دلیل آژیر می‌زنند</b>، یا <b>خرابی آرام را عادی می‌پندارند</b>، یا <b>هیچ مدرکی</b> باقی نمی‌گذارند.','سه شکاف: آستانهٔ ثابت در برابر رانش بی‌خطر، یادگیری بدون کران در برابر عیب آهسته، و نبود نسخه و سابقهٔ قابل‌ممیزی.'],
+s3:['لرزش خام در ۵ قدم به یک <b>تصمیم روشن</b> تبدیل می‌شود؛ دادهٔ بی‌کیفیت همان اول کنار می‌رود.','پنجره ← کنترل کیفیت ← استخراج ویژگی ← نرمال‌سازی ← دسته‌بندی؛ همه با حساب صحیح روی دستگاه.'],
+s4:['فقط چیزی که <b>کاملاً آشناست</b> پذیرفته می‌شود؛ هر چیز ناآشنا به «اتاق انتظار» می‌رود تا انسان تصمیم بگیرد.','پذیرش فقط درون مرز خوشه؛ بیرون مرز قرنطینه و ارتقای حالت جدید فقط با تأیید اپراتور.'],
+s5:['دستگاه فقط وقتی یاد می‌گیرد که نمونه از <b>هر ۵ بررسی</b> رد شود؛ یک «نه» کافی است تا هیچ چیز عوض نشود.','صدور توکن یادگیری مشروط به عطف پنج شرط شواهد است؛ رد هر شرط یعنی دسته‌بندی بدون تغییر مدل.'],
+s6:['حتی نمونه‌های بی‌نقص هم نمی‌توانند الگو را <b>سریع‌تر از سقف مجاز</b> عوض کنند.','بودجهٔ اعتماد رو‌به‌زوال، نرخ تغییر مرجع را مستقل از تعداد نمونه‌های پذیرفته‌شده کران‌دار می‌کند.'],
+s7:['هر اجازهٔ یادگیری یک <b>رسید یک‌بارمصرف</b> است که با عوض شدن نسخهٔ مدل باطل می‌شود.','توکن به نسل و اثر انگشت مدل گره خورده است؛ بازپخش، rollback و مدل با امضای نامعتبر رد می‌شوند.'],
+s8:['همهٔ تغییرات در <b>دفتری پلمب‌شده</b> ثبت می‌شوند و جمع تغییرات کوچک هم <b>سقف</b> دارد.','زنجیرهٔ هش کلیددار دست‌کاری را آشکار می‌کند و پوشش رانش تجمعی جلوی جابه‌جایی پله‌پله‌ی مرجع را می‌گیرد.'],
+s9:['هشدار با <b>شواهد پیاپی</b> بالا می‌رود و با <b>شواهد پیاپی</b> پاک می‌شود؛ نه با یک تکان، نه با یک لحظه آرامش.','ماشین وضعیت با هیسترزیس: ورود و خروج هر سطح به شمار پنجره‌های پیاپی وابسته است.'],
+s10:['روز نصب، دستگاه از <b>هر حالت کاری عادی</b> یک «عکس سلامت» می‌گیرد؛ بعد بدون اینترنت کار می‌کند.','راه‌اندازی از دادهٔ سالم: فیلتر کیفیت، تخمین نویز، خوشه‌بندی حالت‌ها و پاکت امضاشدهٔ نمونه‌های مرجع.'],
+s11:['نتایج <b>صادقانه با برچسب</b> آمده‌اند: کدام شبیه‌سازی است، کدام دادهٔ عمومی، کدام روی تراشهٔ واقعی.','هر عدد با منبعش (SIM، PUBLIC DATA، MEASURED) گزارش شده و محدودیت‌ها کنار نتایج آمده‌اند.'],
+s12:['هر ادعا به یک <b>مدرک تاریخ‌دار</b> وصل است.','نگاشت ادعا به لایهٔ شواهد و تاریخ آن.'],
+s13:['این‌جا روشن است <b>چه چیزی تازه است</b> و چه چیزی از قبل وجود داشت.','نقشهٔ تمایز از سابقهٔ فنی، سند به سند.'],
+s14:['X-SFense <b>گوش می‌دهد، با احتیاط یاد می‌گیرد و صادقانه گزارش می‌دهد</b>؛ آمادهٔ پایلوت روی ماشین شما.','پایش تطبیقی کران‌دار و قابل‌ممیزی روی Cortex-M؛ گام بعد: پایلوت روی ماشین واقعی.']};
+const WHY={
+s1:[['⏱','<b>توقف کمتر:</b> خرابی را قبل از خواباندن خط می‌بینید.','<b>Predictive maintenance:</b> کشف زودهنگام عیب پیش از خرابی.'],['🔕','<b>آژیر بی‌دلیل کمتر:</b> تیم به هشدارها اعتماد می‌کند.','<b>نرخ آلارم کاذب پایین</b> زیر رانش بی‌خطر.'],['📜','<b>مدرک دارید:</b> هر تغییر ثبت و قابل‌پیگیری است.','<b>Auditability:</b> سابقهٔ تغییر مدل قابل‌ممیزی.']],
+s2:[['💸','<b>هر آژیر بی‌دلیل</b> وقت تیم را می‌گیرد و کم‌کم همه هشدارها را نادیده می‌گیرند.','آلارم کاذب مزمن به alarm fatigue و نادیده گرفتن هشدار واقعی می‌انجامد.'],['🛑','<b>خرابی دیده‌نشده</b> یعنی توقف ناگهانی خط و هزینهٔ تعمیر بزرگ.','عیب آهستهٔ جذب‌شده در مدل به خرابی بدون هشدار ختم می‌شود.']],
+s3:[['🎯','<b>دادهٔ خراب = تصمیم خراب.</b> حذفش در قدم اول، آژیر بی‌دلیل را کم می‌کند.','Quality gating پیش از دسته‌بندی، خطای حسگر را از عیب ماشین جدا می‌کند.'],['🔌','<b>همه‌چیز روی خود دستگاه:</b> بدون سرور و اینترنت.','پردازش کامل روی ریزکنترلر؛ بدون وابستگی به cloud.']],
+s4:[['🛡','<b>یادگیری از چیز ناشناخته ممنوع:</b> خرابی تازه هیچ‌وقت «عادی» نمی‌شود.','پنجره‌های بیرون مرز هرگز مستقیم وارد مرجع نمی‌شوند.'],['👷','<b>انسان حرف آخر را می‌زند</b> دربارهٔ حالت‌های جدید ماشین.','ارتقای حالت جدید human-in-the-loop است.']],
+s5:[['🔒','<b>مسموم کردن دستگاه سخت است:</b> دادهٔ بد از دروازه رد نمی‌شود.','مقاومت در برابر data poisoning با عطف شرط‌ها.'],['🧾','<b>هر یادگیری دلیل دارد</b> که بعداً قابل بررسی است.','هر توکن صادرشده به شواهد مشخص وابسته است.']],
+s6:[['🐢','<b>حمله یا خطای سیل‌آسا</b> فقط می‌تواند خیلی آهسته اثر بگذارد؛ وقت کافی برای دیدنش هست.','کران نرخ تغییر، پنجرهٔ زمانی کشف حمله را باز نگه می‌دارد.']],
+s7:[['🔁','<b>برگرداندن نسخهٔ قدیمی</b> یا تکرار پیام کهنه کار نمی‌کند.','حفاظت در برابر replay و rollback.'],['☁️','<b>به‌روزرسانی از راه دور امن است:</b> فقط مدل امضاشده پذیرفته می‌شود.','یکپارچگی نسخهٔ محلی و راه دور با یک مفهوم نسل.']],
+s8:[['🕵️','<b>دست‌کاری سابقه دیده می‌شود.</b> برای ممیزی و بیمه و قرارداد مهم است.','Tamper-evidence برای audit و انطباق.'],['📏','<b>تغییرات ریز هم جمع می‌شوند</b> و سقف دارند؛ الگو کم‌کم منحرف نمی‌شود.','کران رانش تجمعی در برابر boiling-frog drift.']],
+s9:[['🚦','<b>هشدارهایی که می‌شود رویشان حساب کرد:</b> نه دیر، نه بی‌دلیل.','هیسترزیس تعادل بین تأخیر کشف و آلارم کاذب را کنترل می‌کند.'],['🔧','<b>زمان برای برنامه‌ریزی تعمیر</b> پیش از آژیر نهایی.','سطوح WATCH/WARNING زمان پیش‌آگهی می‌دهند.']],
+s10:[['🚀','<b>راه‌اندازی سریع</b> روی ماشین موجود، بدون دادهٔ خرابی قبلی.','Commissioning فقط با دادهٔ سالم؛ نیاز به دادهٔ برچسب‌دار عیب نیست.'],['📶','<b>بدون اینترنت</b> هم کار می‌کند؛ مناسب سایت‌های صنعتی.','اجرای کامل لبه؛ شبکه اختیاری.']],
+s11:[['✅','<b>اعداد قابل‌اعتمادند</b> چون منبع هرکدام معلوم است.','برچسب منبع روی هر نتیجه؛ تفکیک شبیه‌سازی از اندازه‌گیری.'],['🧭','<b>قدم بعد روشن است:</b> آزمایش روی ماشین واقعی کارخانه.','محدودیت فعلی: نبود آزمون میدانی روی ماشین واقعی.']]};
+SL.forEach(sec=>{const o=ONE[sec.id];if(o){const c=H('div','one xf',`<span class="k">در یک جمله</span><p>${SB(o[0],o[1])}</p>`);
+ let a=$('h1,h2',sec);if(a){let n=a;while(n.nextElementSibling&&(n.nextElementSibling.matches('.lead,.sub,.motto')))n=n.nextElementSibling;n.after(c)}}
+ const w=WHY[sec.id];if(w){const d=H('div','why xf');d.style.setProperty('--wc',Math.min(w.length,3));d.innerHTML=`<h4><i>★</i>${SB('چرا برای شما مهم است؟','اهمیت عملی')}</h4><ul>${w.map(r=>`<li><span class="ic">${r[0]}</span><span>${SB(r[1],r[2])}</span></li>`).join('')}</ul>`;WS[sec.id]=d}});
+/* ---------- 3. everyday analogies (simple mode) ---------- */
+const ANA={
+s2:['🚗','مثل دزدگیر ماشین','دزدگیری که با هر باد و رد شدن موتور سیکلت جیغ می‌زند، بعد از چند روز دیگر کسی به آن توجه نمی‌کند؛ حتی وقتی واقعاً دزد آمده.',[['دزدگیر حساس','آستانهٔ ثابت'],['باد و موتورسیکلت','گرما و بار (بی‌خطر)'],['دزد واقعی','خرابی آرام یاتاقان'],['بی‌توجهی صاحب ماشین','نادیده گرفتن هشدار']]],
+s3:['🩸','مثل آزمایش خون','نمونه می‌گیرند، اول چک می‌کنند نمونه سالم و درست گرفته شده باشد، بعد شاخص‌ها را می‌سنجند و با محدودهٔ نرمال خودتان مقایسه می‌کنند.',[['نمونه‌گیری','ضبط یک پنجرهٔ لرزش'],['نمونهٔ لخته‌شده رد می‌شود','کنترل کیفیت سیگنال'],['اندازه‌گیری شاخص‌ها','استخراج ویژگی'],['مقایسه با محدودهٔ نرمال شما','نرمال‌سازی و دسته‌بندی']]],
+s4:['🛂','مثل نگهبان با فهرست مهمان','هرکس در فهرست است وارد می‌شود. غریبه را بیرون نمی‌کنند، ولی در اتاق انتظار می‌نشیند تا صاحب‌خانه بگوید آشناست یا نه.',[['فهرست مهمان','خوشه‌های حالت عادی'],['مهمان آشنا','نمونهٔ داخل مرز'],['اتاق انتظار','قرنطینه'],['صاحب‌خانه','اپراتور']]],
+s5:['✈️','مثل بازرسی فرودگاه','پنج ایستگاه دارید: کارت پرواز، گذرنامه، بار، بدن، گیت. اگر فقط یکی رد شود، سوار هواپیما نمی‌شوید.',[['ایستگاه‌های بازرسی','۵ بررسی شواهد'],['یک ایستگاه رد','دروازه بسته می‌ماند'],['سوار شدن','اجازهٔ یادگیری (توکن)']]],
+s6:['🏦','مثل حساب بانکی با سقف برداشت روزانه','حتی اگر رمز کارت شما لو برود، دزد در یک روز بیشتر از سقف نمی‌تواند برداشت کند؛ و شما فرصت دارید کارت را ببندید.',[['سقف برداشت روزانه','سقف بودجهٔ اعتماد'],['هر برداشت','هر تغییر الگو'],['شارژ تدریجی حساب','بازیابی آهستهٔ بودجه'],['دزد با رمز','سیل نمونه‌های مسموم']]],
+s7:['🎟','مثل ژتون یک‌بارمصرف','ژتون فقط یک‌بار و فقط برای همان دستگاه کار می‌کند. اگر دستگاه عوض شود، همهٔ ژتون‌های قدیمی بی‌ارزش می‌شوند.',[['ژتون','توکن یادگیری'],['دستگاه مشخص','نسخه و اثر انگشت مدل'],['تعویض دستگاه','نسخهٔ جدید مدل'],['ژتون کپی‌شده','بازپخش (رد می‌شود)']]],
+s8:['📒','مثل دفتر حساب با صفحه‌های پلمب‌شده','هر صفحه به صفحهٔ قبل مهر شده؛ پاره کردن یا عوض کردن یک صفحه فوراً معلوم می‌شود. و طنابی که به میخ وسط بسته شده، نمی‌گذارد چادر کم‌کم دور شود.',[['صفحهٔ پلمب‌شده','بلاک زنجیرهٔ هش'],['مهر به صفحهٔ قبل','پیوند هش'],['طناب به میخ','سقف رانش تجمعی'],['میخ وسط','مرجع راه‌اندازی']]],
+s9:['🩺','مثل پزشک باتجربه','پزشک با یک بار تب کوتاه بستری نمی‌کند، ولی اگر تب چند روز ادامه پیدا کند و بالا برود، جدی می‌گیرد؛ و تا چند روز خوب نباشید ترخیص نمی‌کند.',[['یک تب کوتاه','نویز لحظه‌ای (گذرا)'],['تب پایدار و رو‌به‌افزایش','هشدار و آژیر'],['چند روز سلامت قبل از ترخیص','پاک شدن هشدار با پنجره‌های سالم پیاپی']]],
+s10:['📸','مثل عکس پرسنلی از هر حالت','روز اول از ماشین در هر حالت عادی‌اش (بی‌بار، معمولی، سنگین) یک «عکس سلامت» می‌گیریم تا بعداً با آن مقایسه کنیم.',[['عکس‌های سلامت','نمونه‌های مرجع'],['هر حالت کاری','یک خوشه'],['عکس‌های تار حذف','حذف پنجره‌های بی‌کیفیت'],['آلبوم مهرشده','پاکت امضاشده روی تراشه']]],
+s11:['🚘','مثل آزمون رانندگی','اول شبیه‌ساز، بعد پیست آموزشی، بعد آزمون شهری. این‌جا مرحلهٔ اول و دوم و بخشی از سوم انجام شده؛ رانندگی در اتوبان (ماشین واقعی کارخانه) قدم بعد است.',[['شبیه‌ساز','SIM'],['پیست با مسیر استاندارد','PUBLIC DATA'],['ماشین واقعی، مسیر کوتاه','MEASURED روی تراشه'],['اتوبان','آزمون میدانی (هنوز نه)']]]};
+SL.forEach(sec=>{const a=ANA[sec.id];if(!a)return;const d=H('div','ana s-only xf');
+ d.innerHTML=`<div class="afl" role="button" tabindex="0" aria-label="مثال روزمره؛ برای دیدن معادل‌ها لمس کنید"><div class="fc fr0"><div class="tp">EVERYDAY ANALOGY · مثال روزمره</div><div class="fr"><span class="em">${a[0]}</span><div><h5>${a[1]}</h5><p>${a[2]}</p></div></div><div class="hint">لمس کنید تا ببینید هر جزء با چه چیزی در X-SFense برابر است</div></div><div class="fc bk"><div class="tp">MAPPING · چه چیزی با چه چیزی</div><div class="mh"><span>${a[1].replace('مثل ','')}</span><i></i><span>X-SFense</span></div><div class="mp">${a[3].map(r=>`<div class="mr"><span>${r[0]}</span><i>⇠</i><span>${r[1]}</span></div>`).join('')}</div><div class="hint">لمس کنید تا برگردید</div></div></div>`;
+ const fl=$('.afl',d),t=()=>d.classList.toggle('on');fl.onclick=t;fl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}};
+ AN[sec.id]=d});
+/* ---------- 4. before / after ---------- */
+const VS={
+s2:{t:'یک نگاه: سیستم رایج در برابر X-SFense',b:'BY DESIGN',rows:[['🌡','گرما و بار بیشتر (بی‌خطر)','آژیر بی‌دلیل','کنار آمدن بی‌صدا با تغییر'],['🐌','خرابی آرام یاتاقان','کم‌کم «عادی» می‌شود یا دیر دیده می‌شود','بیرون مرز می‌ماند و آژیر می‌دهد'],['🧠','چه کسی مدل را عوض می‌کند؟','هر دادهٔ ورودی','فقط نمونهٔ ردشده از ۵ بررسی'],['📜','سابقهٔ تغییرات','ندارد یا قابل دست‌کاری است','دفتر پلمب‌شده و نسخه‌دار']],f:'مقایسهٔ مفهومی بر اساس طراحی (BY DESIGN)، نه اندازه‌گیری.'},
+s11:{t:'قبل و بعد با اعداد همین اسلاید',b:'SIM · MEASURED',rows:[['🔕','هشدار کاذب زیر رانش بی‌خطر','<span>بدون تطبیق</span><span class="nv">21.2%</span>','<span>با تطبیق <bdi style="white-space:nowrap">X-SFense</bdi></span><span class="nv">0.3%</span>','SIM'],['🔍','کمترین شدت نابالانسی که تشخیص داده شد (کمتر = زودتر)','<span>آلارم سطح RMS</span><span class="nv">0.49</span>','<span><bdi>X-SFense</bdi></span><span class="nv">0.067</span>','SIM'],['⚡','زمان هر به‌روزرسانی روی تراشهٔ واقعی','<span>نیاز به سرور یا رایانه</span>','<span>روی خود تراشه</span><span class="nv">176.8 µs</span>','MEASURED']],f:'فقط از اعدادی استفاده شده که در همین اسلاید با منبعشان آمده‌اند. هنوز روی ماشین واقعی کارخانه آزمایش نشده است.'}};
+SL.forEach(sec=>{const v=VS[sec.id];if(!v)return;const d=H('div','vs xf');
+ d.innerHTML=`<div class="vh"><b>${v.t}</b><span class="badge ${v.b==='BY DESIGN'?'b-p':'b-s'}" style="font-family:var(--mono);font-size:10px">${v.b}</span><div class="vsw" role="group" aria-label="مقایسه"><button data-k="o" aria-pressed="true">${sec.id==='s11'?'روش مقایسه':'سیستم رایج'}</button><button data-k="x" aria-pressed="false">X-SFense</button></div></div><div class="rows">${v.rows.map(r=>`<div class="row"><div class="q"><span>${r[0]}</span><span>${r[1]}</span></div><div class="a"><span class="d">✕</span><span class="tx" style="display:flex;gap:8px;align-items:center;flex:1;flex-wrap:wrap">${r[2]}</span>${r[4]?`<span class="bd">${r[4]}</span>`:''}</div></div>`).join('')}</div><div class="ft">${v.f} <b style="color:var(--teal)">دکمه‌ها را بزنید تا تفاوت را ببینید.</b></div>`;
+ const set=k=>{d.classList.toggle('x',k==='x');$$('.vsw button',d).forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$$('.row',d).forEach((r,i)=>{const a=$('.a',r);$('.tx',a).innerHTML=v.rows[i][k==='x'?3:2];$('.d',a).textContent=k==='x'?'✓':'✕';if(!RM){a.classList.remove('flip');void a.offsetWidth;a.classList.add('flip')}})};
+ $$('.vsw button',d).forEach(b=>b.onclick=()=>set(b.dataset.k));
+ let auto=null;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!d.dataset.seen){d.dataset.seen=1;if(!RM)auto=setTimeout(()=>set('x'),1600)}}),{threshold:.5});io.observe(d);d.addEventListener('pointerdown',()=>clearTimeout(auto));
+ VSD[sec.id]=d});
+/* placement of why/analogy/vs: before the final GOAL/HONEST note of the slide, else at end */
+SL.forEach(sec=>{const els=[VSD[sec.id],AN[sec.id],WS[sec.id]].filter(Boolean);if(!els.length)return;
+ const kids=[...sec.children];let anc=null;const last=kids[kids.length-1];if(last&&last.matches('.note'))anc=last;
+ els.forEach(e=>anc?sec.insertBefore(e,anc):sec.appendChild(e))});
+/* ---------- 8. what it means for you (s14) ---------- */
+(()=>{const sec=$('#s14');if(!sec)return;const AUD=[
+ ['🏭','مدیر تولید',[['کمتر شدن توقف‌های ناگهانی خط؛ خرابی','پیش از آن‌که خط بخوابد','دیده می‌شود.'],['هشدارهایی که تیم','به آن‌ها اعتماد می‌کند','، چون بی‌دلیل زنگ نمی‌زنند.'],['هزینهٔ کم: یک حسگر و یک تراشهٔ کوچک روی هر ماشین،','بدون سرور و اینترنت','.']]],
+ ['🔧','مهندس نگهداری',[['می‌بینید','چرا','هر هشدار آمد و چه چیزی در مدل عوض شد.'],['حالت‌های جدید ماشین را','خودتان تأیید یا رد می‌کنید','؛ دستگاه سرخود یاد نمی‌گیرد.'],['زمان برای','برنامه‌ریزی تعمیر','بین «مراقبت»، «هشدار» و «آژیر».']]],
+ ['📈','سرمایه‌گذار',[['بازار پایش وضعیت روی','ماشین‌های دوّار','(موتور، پمپ، فن، کمپرسور، گیربکس).'],['تمایز روشن:','یادگیری کران‌دار و قابل‌ممیزی','روی تراشه‌های ارزان.'],['وضعیت صادقانه: شبیه‌سازی، دادهٔ عمومی و اجرا روی تراشه انجام شده؛','آزمون میدانی','گام بعد است.']]]];
+ const d=H('div','aud xf');d.innerHTML=`<h3>این برای <span class="g">شما</span> یعنی چه؟</h3><div class="tabs" role="tablist">${AUD.map((a,i)=>`<button role="tab" aria-pressed="${i?'false':'true'}" data-i="${i}"><i>${a[0]}</i>${a[1]}</button>`).join('')}</div><div class="pn" aria-live="polite"></div><div class="xcta"><a class="p" href="mailto:contact@salisec.ir?subject=${encodeURIComponent('درخواست دمو X-SFense روی ماشین ما')}&body=${encodeURIComponent('سلام،\nنوع ماشین: \nتعداد: \nمحل: \n')}">درخواست دمو روی ماشین شما<small>ایمیل · contact@salisec.ir</small></a><a class="s" href="https://www.linkedin.com/in/salarfarzaneh" target="_blank" rel="noopener">گفت‌وگو در LinkedIn<small>linkedin.com/in/salarfarzaneh</small></a></div><div class="ftn">برای پایلوت کافی است نوع ماشین و تعداد آن را بنویسید.</div>`;
+ const pn=$('.pn',d),show=i=>{$$('.tabs button',d).forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));pn.innerHTML=AUD[i][2].map((p,j)=>`<div class="pt xf" style="animation-delay:${j*.08}s"><span class="n">${fa(j+1)}</span><span>${p[0]} <b>${p[1]}</b>${/^[،.؛]/.test(p[2])?'':' '}${p[2]}</span></div>`).join('')};
+ $$('.tabs button',d).forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);
+ const eg=$('.endg',sec);if(eg)eg.after(d);else sec.appendChild(d)})();
+/* ---------- 6. glossary ---------- */
+const GL=[
+ ['لرزش','VIBRATION','تکان‌های ریز و سریع بدنهٔ ماشین. وقتی قطعه‌ای ساییده یا شل شود، شکل لرزش عوض می‌شود.'],
+ ['حسگر','SENSOR','قطعهٔ کوچکی که روی بدنهٔ ماشین چسبیده و لرزش را به عدد تبدیل می‌کند.'],
+ ['ریزکنترلر','MCU','یک رایانهٔ خیلی کوچک و ارزان روی یک تراشه، به اندازهٔ ناخن. همهٔ محاسبات روی همین انجام می‌شود.'],
+ ['یاتاقان','BEARING','قطعه‌ای که محور چرخان را نگه می‌دارد. ساییدگی‌اش از شایع‌ترین دلایل خرابی موتور و پمپ است.'],
+ ['پنجره','WINDOW','یک تکهٔ کوتاه از سیگنال لرزش (مثلاً چند ثانیه) که یک‌جا بررسی می‌شود.'],
+ ['آستانه','THRESHOLD','یک خط مرزی ثابت؛ اگر عدد از آن بالاتر برود، آژیر می‌زند.'],
+ ['آلارم کاذب','FALSE ALARM','آژیری که بی‌دلیل زده شده؛ ماشین سالم بوده است.'],
+ ['هشدار کاذب','FALSE ALARM','آژیری که بی‌دلیل زده شده؛ ماشین سالم بوده است.'],
+ ['رانش','DRIFT','جابه‌جایی آرام و تدریجی عددها در طول زمان؛ گاهی بی‌خطر (گرما، بار) و گاهی نشانهٔ خرابی آرام.','رانش تجمعی یعنی جمع همهٔ این جابه‌جایی‌های کوچک از روز نصب.'],
+ ['ویژگی','FEATURE','عددی که یک خصوصیت از لرزش را خلاصه می‌کند؛ مثلاً شدت کلی یا تیزی ضربه‌ها.'],
+ ['نرمال‌سازی','NORMALIZATION','هم‌مقیاس کردن عددها تا با هم قابل مقایسه باشند؛ مثل تبدیل همه به یک واحد.'],
+ ['خوشه','CLUSTER','گروهی از نمونه‌های شبیه به هم؛ هر خوشه یک حالت کاری عادی ماشین است (مثلاً «بار سنگین»).'],
+ ['مرز پذیرش','BOUNDARY','محدودهٔ دور هر خوشه. نمونهٔ داخل آن «آشنا» حساب می‌شود.'],
+ ['قرنطینه','QUARANTINE','جای نگهداری نمونه‌های ناآشنا. دسته‌بندی می‌شوند ولی دستگاه از آن‌ها یاد نمی‌گیرد تا انسان تصمیم بگیرد.'],
+ ['نمونهٔ مرجع','PROTOTYPE','«عکس سلامت» هر حالت کاری که نمونه‌های تازه با آن مقایسه می‌شوند.'],
+ ['دروازهٔ شواهد','EVIDENCE GATE','پنج بررسی پشت سر هم؛ فقط اگر همه تأیید شوند اجازهٔ یادگیری صادر می‌شود.'],
+ ['بودجهٔ اعتماد','TRUST BUDGET','سقف مقدار تغییری که مدل در یک بازهٔ زمانی مجاز است. با هر تغییر کم می‌شود و آهسته پر می‌شود.'],
+ ['توکن','TOKEN','یک رسید یک‌بارمصرف که اجازهٔ یک تغییر کوچک در مدل را می‌دهد؛ فقط برای همان نسخهٔ مدل معتبر است.'],
+ ['نسل','GENERATION','شمارهٔ نسخهٔ مدل. با هر تغییر یک واحد بالا می‌رود و هرگز به عقب برنمی‌گردد.'],
+ ['اثر انگشت','FINGERPRINT','یک کد کوتاه که از محتوای مدل ساخته می‌شود؛ با کوچک‌ترین تغییر، عوض می‌شود.'],
+ ['بازپخش','REPLAY','فرستادن دوبارهٔ یک پیام یا رسید قدیمی به امید این‌که دوباره پذیرفته شود.'],
+ ['هش','HASH','اثر انگشت دیجیتال یک داده. دو دادهٔ متفاوت عملاً هش یکسان ندارند.','زنجیرهٔ هش یعنی هر رکورد هش رکورد قبلی را هم در خود دارد؛ تغییر یکی، بقیه را بی‌اعتبار می‌کند.'],
+ ['هیسترزیس','HYSTERESIS','تأخیر عمدی در تغییر وضعیت؛ ورود به هشدار و خروج از آن هرکدام چند شاهد پیاپی می‌خواهد.'],
+ ['راه‌اندازی','COMMISSIONING','مرحلهٔ اولِ بعد از نصب که دستگاه حالت‌های عادی ماشین را از دادهٔ سالم یاد می‌گیرد.'],
+ ['نابالانسی','IMBALANCE','پخش نامتقارن جرم روی قطعهٔ چرخان؛ باعث لرزش با ریتم چرخش می‌شود.'],
+ ['شل‌شدگی','LOOSENESS','شل شدن پیچ یا پایه؛ لرزش ضربه‌ای و نامنظم ایجاد می‌کند.'],
+ ['Cortex-M','ARM CORTEX-M','خانوادهٔ رایجی از ریزکنترلرهای کم‌مصرف و ارزان که در صنعت زیاد استفاده می‌شوند.'],
+ ['rollback','ROLLBACK','برگرداندن مدل به یک نسخهٔ قدیمی‌تر؛ در X-SFense جلویش گرفته می‌شود.']];
+const GM=new Map(GL.map(g=>[g[0],g]));const keys=GL.map(g=>g[0]).sort((a,b)=>b.length-a.length);
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const RX=new RegExp('('+keys.map(esc).join('|')+')','g');
+const ROOTS='.lead,.card p,.note span,.one p,.why li,.story .sm,.ana .fr p,td,.grid p';
+SL.forEach(sec=>{const used=new Set();$$(ROOTS,sec).forEach(root=>{if(root.closest('button,a,svg,.badge,.gl,.vs,.ctrl,.seg,.exp,.ana .bk'))return;
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('button,a,svg,.badge,.gl,.num,.k,.st,.tag')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ ns.forEach(n=>{const t=n.nodeValue;RX.lastIndex=0;let m,last=0,frag=null;
+  while((m=RX.exec(t))){const k=m[1];const mode=n.parentElement.closest('.t-only')?'t':n.parentElement.closest('.s-only')?'s':'b';const uk=k+mode;if(used.has(uk))continue;
+   const pre=t[m.index-1],post=t[m.index+k.length];if(pre&&/[\u0600-\u06FFa-zA-Z]/.test(pre)&&pre!=='\u200c')continue;if(post&&/[\u0600-\u06FFa-zA-Z]/.test(post))continue;
+   used.add(uk);if(mode==='b'){used.add(k+'s');used.add(k+'t')}
+   frag=frag||document.createDocumentFragment();frag.appendChild(document.createTextNode(t.slice(last,m.index)));const g=H('span','gl',k);g.tabIndex=0;g.dataset.g=k;g.setAttribute('role','button');frag.appendChild(g);last=m.index+k.length}
+  if(frag){frag.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(frag,n)}})})});
+let pop=null,popEl=null;const closeP=()=>{pop?.remove();popEl?.classList.remove('on');pop=popEl=null};
+function glossary(){closeP();const m=H('div','xmod');m.innerHTML=`<div class="box" role="dialog" aria-label="واژه‌نامه"><div class="hd"><b>واژه‌نامه</b><small>${fa(GL.length-1)} واژه · به زبان ساده</small><button class="x" aria-label="بستن">✕</button></div><div class="gls"><input type="search" placeholder="جست‌وجوی واژه…" aria-label="جست‌وجو"><div class="li"></div></div></div>`;
+ const li=$('.li',m),inp=$('input',m);const seen=new Set();const all=GL.filter(g=>{if(seen.has(g[2]))return false;seen.add(g[2]);return true});
+ const r=q=>{li.innerHTML=all.filter(g=>!q||g[0].includes(q)||g[2].includes(q)||g[1].toLowerCase().includes(q.toLowerCase())).map(g=>`<div class="gi"><b>${g[0]}</b><small>${g[1]}</small><p>${g[2]}</p>${g[3]?`<p class="ex">${g[3]}</p>`:''}</div>`).join('')||'<p style="color:var(--dim);font-size:13px">چیزی پیدا نشد.</p>';li.style.display='grid';li.style.gap='8px'};r('');inp.oninput=()=>r(inp.value.trim());
+ const close=()=>{m.remove();removeEventListener('keydown',k,true)},k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}else if(!e.target.closest?.('input')&&/^(Arrow|Page|Home|End| $)/.test(e.key)||/^[a-zA-Z]$/.test(e.key)&&!e.target.closest?.('input'))e.stopPropagation()};$('.x',m).onclick=close;m.onclick=e=>{if(e.target===m)close()};addEventListener('keydown',k,true);document.body.appendChild(m)}
+function openP(el){if(popEl===el){closeP();return}closeP();const g=GM.get(el.dataset.g);if(!g)return;popEl=el;el.classList.add('on');
+ pop=H('div','glp',`<h6>${g[0]}<small>${g[1]}</small></h6><div>${g[2]}</div>${g[3]?`<div class="ex">${g[3]}</div>`:''}<button class="all">همهٔ واژه‌ها</button>`);pop.setAttribute('role','tooltip');document.body.appendChild(pop);
+ $('.all',pop).onclick=e=>{e.stopPropagation();glossary()};
+ const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;let x=r.left+r.width/2-pw/2;x=Math.max(12,Math.min(innerWidth-pw-12,x));let y=r.bottom+8;if(y+ph>innerHeight-80)y=Math.max(12,r.top-ph-8);pop.style.left=x+'px';pop.style.top=y+'px'}
+document.addEventListener('click',e=>{const g=e.target.closest('.gl');if(g){e.preventDefault();e.stopPropagation();openP(g);return}if(pop&&!e.target.closest('.glp'))closeP()},true);
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('.gl');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(g)}if(e.key==='Escape'&&pop)closeP()});
+addEventListener('scroll',closeP,{passive:true,capture:true});addEventListener('hashchange',closeP);
+/* tools row on cover + key W */
+(()=>{const s1=$('#s1');const o=s1&&$('.one',s1);if(!o)return;const t=H('div','xtools xf',`<button data-a="j">🗺 داستان پمپ ۳ را دنبال کنید</button><button data-a="g">📖 واژه‌نامه</button><span style="font-size:12px;color:var(--dim);align-self:center">واژه‌های <span style="border-bottom:1.5px dotted var(--teal)">نقطه‌چین</span> را لمس کنید</span>`);$('[data-a=j]',t).onclick=journey;$('[data-a=g]',t).onclick=glossary;o.after(t)})();
+addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='w'||e.key==='W'||e.key==='ص'){glossary()}if(e.key==='j'||e.key==='J'||e.key==='ت'){journey()}});
+})();
+</script></body></html>
