@@ -431,7 +431,18 @@ html,body{overscroll-behavior-x:none}
 @keyframes gsig{0%,70%{background-position:100% 0}100%{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.wm,.sig::after{animation:none}.sig::after{display:none}}
 @media print{.sig::after{display:none}}
-</style><style id="xext">.kick .xch{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#c9a9ff;border:1px solid rgba(167,116,255,.35);background:rgba(167,116,255,.08);border-radius:99px;padding:0 8px;line-height:18px}
+</style>
+<style id="goldsig2">
+:root{--gold:linear-gradient(180deg,#fffbe6 0%,#fce7a2 14%,#f2c95c 30%,#d39a2e 44%,#a56c1a 52%,#c58b27 60%,#f6d77e 74%,#fff1bd 84%,#d7a23e 100%);--gsh:linear-gradient(112deg,rgba(255,255,255,0) 38%,rgba(255,247,214,.55) 46%,#fff 50%,rgba(255,247,214,.55) 54%,rgba(255,255,255,0) 62%)}
+.wm{color:#e9bd55;background:var(--gsh) 120% 0/280% 100% no-repeat,var(--gold) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(92,56,8,.85)) drop-shadow(0 0 7px rgba(245,190,80,.38));animation:gsheen2 6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes gsheen2{0%,68%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}
+.sig{background:none!important;filter:drop-shadow(0 1px 0 rgba(92,56,8,.8)) drop-shadow(0 0 9px rgba(245,190,80,.32))}
+.sig::before{content:"";position:absolute;inset:0;background:var(--gold) 0 0/100% 100% no-repeat;-webkit-mask:var(--sigimg) center/contain no-repeat;mask:var(--sigimg) center/contain no-repeat}
+.sig::after{background:var(--gsh) 120% 0/280% 100% no-repeat;mix-blend-mode:normal;animation:gsig2 6s cubic-bezier(.45,0,.25,1) 1.2s infinite}
+@keyframes gsig2{0%,68%{background-position:120% 0}100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.wm,.sig::after{animation:none}}
+</style>
+<style id="xext">.kick .xch{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#c9a9ff;border:1px solid rgba(167,116,255,.35);background:rgba(167,116,255,.08);border-radius:99px;padding:0 8px;line-height:18px}
 .xsum{display:grid;gap:10px;grid-template-columns:1fr}
 @media(min-width:700px){.xsum{grid-template-columns:1fr 1fr}}
 @media(min-width:1180px){.xsum{grid-template-columns:repeat(4,1fr)}}
