@@ -1911,4 +1911,147 @@ function onAct(id,start,stop){const s=document.getElementById(id);if(!s)return;l
  const go=$('#xGo');if(go)go.onclick=()=>goId('s14');
 })();
 })();
-</script></body></html>
+</script><style id="xpace">/* ===== xpace: focus & pacing layer ===== */
+.xdeep{margin:14px 0 12px;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(180deg,rgba(12,22,46,.72),rgba(8,15,32,.55));padding:10px 10px 6px}
+.xdeep .xdh{display:flex;align-items:center;gap:8px;font-size:12px;color:#9fb3d6;margin:0 4px 8px}
+.xdeep .xdh b{color:#e9eefb;font-size:13px;font-weight:700}
+.xdeep .xdh .xdn{margin-inline-start:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#7f93b8}
+.xdchips{display:flex;flex-wrap:wrap;gap:8px}
+.xdc{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:12px;border:1px solid rgba(46,230,214,.28);background:rgba(46,230,214,.06);color:#dff8f5;font-size:13px;line-height:1.3;transition:background .25s,border-color .25s,transform .2s}
+.xdc:hover{background:rgba(46,230,214,.12)}
+.xdc:active{transform:scale(.97)}
+.xdc .xi{font-size:14px;line-height:1}
+.xdc .xk{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:inline-grid;place-items:center;font-size:10px;color:transparent;flex:0 0 auto}
+.xdc.seen .xk{background:var(--teal);border-color:var(--teal);color:#04222a}
+.xdc[aria-expanded=true]{background:rgba(46,230,214,.18);border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,214,.1)}
+.xdc.xint{border-color:rgba(255,196,77,.45);background:rgba(255,196,77,.08);color:#ffe7b0}
+.xdc.xint[aria-expanded=true]{background:rgba(255,196,77,.18);border-color:#ffc44d;box-shadow:0 0 0 3px rgba(255,196,77,.12)}
+@media (prefers-reduced-motion:no-preference){.xdc.xint:not(.seen){animation:xdPulse 2.6s ease-in-out infinite}}
+@keyframes xdPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,77,0)}50%{box-shadow:0 0 0 4px rgba(255,196,77,.16)}}
+.xdp{display:none;margin-top:10px}
+.xdp.open{display:block;animation:xdIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes xdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.xdp>*{margin-top:0!important}
+.xdp>*+*{margin-top:12px!important}
+body[data-mode=tech] .xdeep.s-only,body[data-mode=tech] .xdc.s-only{display:none!important}
+/* compact incident strip */
+.story{padding:6px 10px!important;margin:0 0 10px!important}
+.story .sm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:759px){.story .pm,.story .pm svg{flex-basis:30px!important;width:30px!important;height:30px!important}
+ .story .sm{font-size:12.5px;line-height:1.55}
+ #s1 .hero-img{max-height:200px}
+ #s1 .hero-img img{height:200px;object-fit:cover}
+ #s1 .hero-img .chip,#s1 .hero-img .zbadge{white-space:nowrap}}
+/* chapter progress */
+.xseg{position:absolute;left:0;right:0;bottom:-1px;height:3px;display:flex;gap:3px;padding:0 2px;pointer-events:none}
+.xseg i{flex:var(--n,1) 1 0;position:relative;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.xseg i b{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--teal),#ffc44d);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+[dir=rtl] .xseg i b{right:0;left:auto;background:linear-gradient(270deg,var(--teal),#ffc44d)}
+.top .prog{opacity:0!important}
+/* chapter interstitial */
+.xcht{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(700px 420px at 50% 45%,rgba(18,40,78,.96),rgba(4,8,18,.97));opacity:0;pointer-events:none;transition:opacity .28s}
+.xcht.on{opacity:1;pointer-events:auto}
+.xcht .bx{text-align:center;padding:24px;max-width:520px}
+.xcht .no{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:#7fe9df}
+.xcht h3{margin:10px 0 6px;font-size:clamp(28px,7vw,46px);line-height:1.2;color:#f3f6ff}
+.xcht .en{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:#ffc44d}
+.xcht .ln{height:2px;margin:16px auto 12px;width:0;background:linear-gradient(90deg,transparent,var(--teal),#ffc44d,transparent);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.xcht.on .ln{width:min(320px,70vw)}
+.xcht ul{list-style:none;padding:0;margin:0;color:#aebdd9;font-size:13.5px;line-height:1.9}
+.xcht .sk{margin-top:14px;font-size:11px;color:#6f819f}
+/* continue cue */
+.xcue{position:fixed;left:50%;bottom:calc(var(--bar) + 12px + env(safe-area-inset-bottom));transform:translate(-50%,8px);z-index:35;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:12px;color:#dbe6ff;background:rgba(10,20,44,.9);border:1px solid var(--line2);box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.xcue.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.xcue.on .ar{animation:xcB 1.6s ease-in-out infinite}}
+@keyframes xcB{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.next .nt small .xchn{color:#04222a;font-weight:700}
+@media print{.xdp{display:block!important}.xdchips,.xcue,.xcht,.xseg{display:none!important}}
+</style>
+<script id="xpacejs">(()=>{
+const D=document,$=(q,r=D)=>r.querySelector(q),$$=(q,r=D)=>[...r.querySelectorAll(q)];
+const EN=(D.documentElement.lang||'').startsWith('en');const RTL=D.documentElement.dir==='rtl';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dg=n=>EN?String(n):String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const T=EN?{deep:'Go deeper',opt:'optional',of:'of',ch:'CHAPTER',next:'Next chapter',cont:'Keep scrolling',tap:'Tap to continue',
+ ana:'Industrial analogy',vs:'Conventional vs X-SFense',props:'Key properties',map:'Presentation map',try3:'Try it: three approaches',inside:'Inside each stage',stages:'The five stages',
+ out3:'Three possible outcomes',blocks:'Building blocks',alarm:'Entering & leaving alarm',steps:'Commissioning steps',where:'Where it applies',ba:'Before vs after',pilot:'Proposed pilot',need:'What we need from you',claims:'Claim groups'}
+:{deep:'عمیق‌تر شوید',opt:'اختیاری',of:'از',ch:'فصل',next:'فصل بعد',cont:'ادامهٔ اسلاید',tap:'برای ادامه لمس کنید',
+ ana:'مثال صنعتی',vs:'رایج در برابر X-SFense',props:'ویژگی‌های کلیدی',map:'نقشهٔ ارائه',try3:'آزمایش کنید: سه رویکرد',inside:'درون هر مرحله',stages:'پنج مرحله به تفکیک',
+ out3:'سه نتیجهٔ ممکن',blocks:'اجزای سازوکار',alarm:'ورود و خروج از هشدار',steps:'مراحل راه‌اندازی',where:'کجا به کار می‌آید',ba:'قبل و بعد',pilot:'پایلوت پیشنهادی',need:'از شما چه لازم است؟',claims:'گروه‌های ادعا'};
+const A=['ana','🏭',['ana']];
+const SPEC={sx1:[['props','◆',['xprops']],['map','🗺',['xrmw']]],
+ s2:[['try3','▶',['viz'],1],['vs','⚖',['vs']],A],
+ s3:[['inside','▶',['viz@1'],1],['stages','▦',['grid','pills']],A],
+ s4:[['out3','▦',['grid']],A],s5:[A],s6:[A],s7:[A],
+ s8:[['blocks','▦',['grid']],A],s9:[['alarm','▦',['grid']],A],
+ s10:[['steps','▦',['grid@0']],['where','◎',['zoomable','grid@1']],A],
+ s11:[['ba','⚖',['vs']],A],
+ sx4:[['pilot','▶',['viz@1'],1],['need','✓',['xmc']]],
+ s13:[['claims','▦',['grid']]]};
+const CH={s1:0,sx1:0,s2:0,sx2:0,sx3:0,s3:1,s4:1,s5:2,s6:2,s7:2,s8:2,s9:3,s10:4,s11:5,s12:5,s13:5,sx4:5,s14:6};
+const CHN=EN?[['Overview','OVERVIEW'],['Sense','SENSE'],['Learn safely','LEARN SAFELY'],['Alert','ALERT'],['Deploy','DEPLOY'],['Prove','PROVE'],['Close','CLOSE']]
+ :[['نمای کلی','OVERVIEW'],['حس و تشخیص','SENSE'],['یادگیری ایمن','LEARN SAFELY'],['هشدار','ALERT'],['استقرار','DEPLOY'],['اثبات','PROVE'],['جمع‌بندی','CLOSE']];
+const S=$$('section.slide');
+const pick=(s,q)=>{const [c,n]=q.split('@');const l=[...s.children].filter(e=>e.classList.contains(c));return n==null?l.slice(0,1).concat([]).filter(Boolean).slice(0,1):[l[+n]].filter(Boolean)};
+const kick=()=>dispatchEvent(new Event('resize'));
+/* ---- 1. focus: move secondary blocks into a "go deeper" drawer ---- */
+S.forEach(s=>{const sp=SPEC[s.id];if(!sp)return;const panes=[];
+ sp.forEach(([k,ic,qs,int])=>{const nodes=qs.flatMap(q=>pick(s,q));if(!nodes.length)return;panes.push({k,ic,nodes,int,sonly:nodes.every(n=>n.classList.contains('s-only'))})});
+ if(!panes.length)return;
+ const last=panes.flatMap(p=>p.nodes).map(n=>[...s.children].indexOf(n));
+ const box=D.createElement('div');box.className='xdeep';if(panes.every(p=>p.sonly))box.classList.add('s-only');
+ const tot=panes.length,tv=panes.filter(p=>!p.sonly).length;
+ box.innerHTML=`<div class="xdh"><b>${T.deep}</b><span>· ${T.opt}</span><span class="xdn"></span></div><div class="xdchips" role="tablist"></div>`;
+ const chips=$('.xdchips',box),cnt=$('.xdn',box);
+ const upd=()=>{const vis=$$('.xdc',box).filter(c=>c.offsetParent!==null);cnt.textContent=dg(vis.filter(c=>c.classList.contains('seen')).length)+'/'+dg(vis.length)};
+ const anchor=s.querySelector(':scope>.why')||s.querySelector(':scope>.note')||null;
+ // insert drawer where the first moved node was, unless a .why/.note follows (then before it)
+ const firstIdx=Math.min(...last);const ref=s.children[firstIdx];
+ s.insertBefore(box,anchor&&[...s.children].indexOf(anchor)>firstIdx?anchor:ref);
+ panes.forEach((p,i)=>{const b=D.createElement('button');b.type='button';b.className='xdc'+(p.int?' xint':'')+(p.sonly?' s-only':'');
+  const id=s.id+'-xd'+i;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
+  b.innerHTML=`<span class="xi">${p.ic}</span><span>${T[p.k]}</span><span class="xk">✓</span>`;chips.appendChild(b);
+  const pn=D.createElement('div');pn.className='xdp';pn.id=id;p.nodes.forEach(n=>pn.appendChild(n));box.appendChild(pn);
+  b.onclick=()=>{const open=b.getAttribute('aria-expanded')==='true';
+   $$('.xdc',box).forEach(c=>c.setAttribute('aria-expanded','false'));$$('.xdp',box).forEach(x=>x.classList.remove('open'));
+   if(!open){b.setAttribute('aria-expanded','true');pn.classList.add('open');b.classList.add('seen');upd();
+    $$('.rv,.xf',pn).forEach(e=>{e.style.opacity='';});
+    requestAnimationFrame(()=>{kick();setTimeout(kick,60);
+     const r=pn.getBoundingClientRect();if(r.top>innerHeight*.6)scrollBy({top:r.top-innerHeight*.35,behavior:RM?'auto':'smooth'})})}};
+ });
+ new MutationObserver(upd).observe(D.body,{attributes:true,attributeFilter:['data-mode']});setTimeout(upd,50);
+});
+/* ---- 2. chapter segmented progress ---- */
+const top=$('header.top');const seg=D.createElement('div');seg.className='xseg';seg.setAttribute('aria-hidden','true');
+const chs=[...new Set(S.map(s=>CH[s.id]).filter(c=>c!=null))];
+const per={};S.forEach((s,i)=>{const c=CH[s.id];(per[c]=per[c]||[]).push(i)});
+chs.forEach(c=>{const i=D.createElement('i');i.style.setProperty('--n',per[c].length);i.innerHTML='<b></b>';i.dataset.c=c;seg.appendChild(i)});
+top&&top.appendChild(seg);
+/* ---- 3. chapter interstitial ---- */
+const ov=D.createElement('div');ov.className='xcht';ov.setAttribute('role','status');D.body.appendChild(ov);
+let ovT;const hideOv=()=>{ov.classList.remove('on');clearTimeout(ovT)};ov.onclick=hideOv;
+addEventListener('keydown',hideOv,true);addEventListener('touchstart',()=>ov.classList.contains('on')&&hideOv(),{passive:true});
+const shown=new Set();
+function chapterCard(c){if(RM||shown.has(c))return;shown.add(c);const k=chs.indexOf(c);
+ ov.innerHTML=`<div class="bx"><div class="no">${T.ch} ${dg(k+1)} ${T.of} ${dg(chs.length)}</div><h3>${CHN[c][0]}</h3><div class="en">${CHN[c][1]}</div><div class="ln"></div><ul>${per[c].map(i=>`<li>${S[i].dataset.title}</li>`).join('')}</ul><div class="sk">${T.tap}</div></div>`;
+ requestAnimationFrame(()=>ov.classList.add('on'));clearTimeout(ovT);ovT=setTimeout(hideOv,1500)}
+/* ---- 4. continue cue ---- */
+const cue=D.createElement('button');cue.type='button';cue.className='xcue';cue.innerHTML=`<span>${T.cont}</span><span class="ar">↓</span>`;D.body.appendChild(cue);
+cue.onclick=()=>scrollBy({top:innerHeight*.6,behavior:RM?'auto':'smooth'});
+let cueT;const cueChk=()=>{const rem=D.documentElement.scrollHeight-(scrollY+innerHeight);cue.classList.toggle('on',rem>160&&scrollY<80&&!ov.classList.contains('on'))};
+addEventListener('scroll',()=>{cue.classList.remove('on')},{passive:true});
+/* ---- 5. on slide enter ---- */
+let prev=-1;
+function enter(i){const s=S[i],c=CH[s.id];
+ chs.forEach(cc=>{const b=$(`i[data-c="${cc}"] b`,seg);const l=per[cc];const done=l.filter(j=>j<=i).length;b.style.width=(done/l.length*100)+'%'});
+ if(i>prev&&prev>=0&&c!==CH[S[prev].id]&&s.id!=='s1')chapterCard(c);else if(prev>=0)shown.add(c);
+ prev=i;
+ setTimeout(()=>{const nt=$('#nextT');const nx=S[i+1];if(nt&&nx){const nc=CH[nx.id];const sm=$('.next .nt small');
+   if(sm){sm.dataset.o=sm.dataset.o||sm.textContent;sm.textContent=nc!==c?T.next+' · '+CHN[nc][0]:sm.dataset.o}}},30);
+ cue.classList.remove('on');clearTimeout(cueT);cueT=setTimeout(cueChk,ov.classList.contains('on')?2200:1400);
+}
+S.forEach((s,i)=>new MutationObserver(()=>{if(s.classList.contains('on')&&prev!==i)enter(i)}).observe(s,{attributes:true,attributeFilter:['class']}));
+const cur=S.findIndex(s=>s.classList.contains('on'));if(cur>=0){prev=-1;enter(cur)}
+})();
+</script>
+</body></html>
